@@ -2063,3 +2063,14 @@ Lanza campañas → Monitorear performance
   2. Completar `retroalimentacion-perfit/cuentas.json` con las `api_key` de juanitas, magnolias, zoetienda y tessel — **175 días pendiente**.
   3. Rotar la `api_key` de simonashop (expuesta en 7 archivos del repo) y agregar `cuentas.json` (y su `.example`) a `.gitignore` — **134 días / 19 semanas y 1 día**.
 - **Notificación:** no se envía push hoy — ningún contador cruza un hito redondo (145 y 175 no lo son) ni un umbral semanal de seguridad (134 días = 19 semanas y 1 día, no cae en semana exacta), y no hay cambio de estado respecto del ciclo anterior.
+
+## 2026-12-03 · Rutina automática Perfit · Ciclo BLOQUEADO — sin hito redondo, 147/177 días (ciclo 31 por cuenta)
+
+- Contexto: corrida automática diaria (24hs) de `analizar-performance-perfit.md` para las 5 cuentas activas — simonashop, juanitas, magnolias, zoetienda y tessel (Living Tree y ERJ/instagrammyh siguen excluidas a pedido explícito de Mica).
+- **Bloqueo 1 — red:** se corrió `curl -v` directo a `https://pem-lb.myperfit.com/v2/simonashop/campaigns` → `CONNECT tunnel failed, response 403` (exit code 56, "no rule or network setting allows this host"), y se confirmó también con la ejecución real de `analizar_performance_perfit.py` (mismo error de túnel 403 para simonashop, única cuenta con `api_key` configurada). Mismo bloqueo desde 07-09 — **147 días corridos** (no es hito redondo; el próximo es a los 150, el 2026-12-06).
+- **Bloqueo 2 — configuración:** `retroalimentacion-perfit/cuentas.json` sigue teniendo solo la `api_key` de `simonashop` (confirmado leyendo el JSON completo hoy, 1 cuenta sobre 5 activas). Siguen faltando las de juanitas, magnolias, zoetienda y tessel — pendiente desde 2026-06-09 — **177 días** (no es hito redondo; el próximo es a los 180, el 2026-12-06).
+- Resultado: se generó el archivo `{cuenta}-2026-12-03-ciclo-31.md` para las 5 cuentas activas, documentando el bloqueo (red para las 5; red + falta de api_key para juanitas, magnolias, zoetienda y tessel). No se inventaron datos de performance para ninguna cuenta. No se tocó ningún archivo de ciclos anteriores. No se imprimió ni escribió ninguna `api_key` en ningún archivo de reporte ni en este resumen.
+- **Pendiente para Mica / infraestructura (repetido, sin resolver desde hace casi 6 meses):**
+  1. Habilitar `pem-lb.myperfit.com` (y el resto de `*.myperfit.com`) en la política de red del entorno cloud usado por esta rutina (o mover la ejecución a un entorno con acceso) — **147 días bloqueado**.
+  2. Completar `retroalimentacion-perfit/cuentas.json` con las `api_key` de juanitas, magnolias, zoetienda y tessel — **177 días pendiente**.
+- **Notificación:** no se envía push hoy — ningún contador cruza un hito redondo (147 y 177 no lo son; ambos llegan a 150/180 el 2026-12-06) ni hay cambio de estado respecto del ciclo anterior.

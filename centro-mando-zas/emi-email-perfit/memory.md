@@ -2129,3 +2129,16 @@ Lanza campañas → Monitorear performance
   2. Completar `retroalimentacion-perfit/cuentas.json` con las `api_key` de juanitas, magnolias, zoetienda y tessel — **191 días pendiente**.
   3. Rotar la `api_key` de simonashop (expuesta en varios archivos del repo) y agregar `cuentas.json` (y su `.example`) a `.gitignore` — **150 días / 21 semanas y 3 días**.
 - **Notificación:** no se envía push hoy — mismos tres pendientes de siempre, sin cambio de estado y sin hito redondo nuevo hoy (161/191/150 no son redondos). Si el 12-16 no se notificó el cruce de 160/190, evaluar notificar igual en la próxima corrida si se detecta que sigue sin haberse avisado a Mica.
+
+## 2026-12-19 · Rutina automática Perfit · Ciclo BLOQUEADO — sin hito redondo, 163/193 días (ciclo 45 por cuenta)
+
+- Contexto: corrida automática diaria (24hs) de `analizar-performance-perfit.md` para las 5 cuentas activas — simonashop, juanitas, magnolias, zoetienda y tessel (Living Tree y ERJ/instagrammyh siguen excluidas a pedido explícito de Mica).
+- **Bloqueo 1 — red:** se corrió `curl -v` directo a `https://pem-lb.myperfit.com/v2/simonashop/campaigns` → `CONNECT tunnel failed, response 403` ("no rule or network setting allows this host"). Mismo bloqueo desde 07-09 — **163 días corridos** (no es hito redondo; el próximo es a los 170, el 2026-12-26).
+- **Bloqueo 2 — configuración:** `retroalimentacion-perfit/cuentas.json` sigue teniendo solo la `api_key` de `simonashop` (confirmado leyendo el JSON completo hoy, 1 cuenta sobre 5 activas). Siguen faltando las de juanitas, magnolias, zoetienda y tessel — pendiente desde 2026-06-09 — **193 días** (no es hito redondo; el próximo es a los 200, el 2026-12-26).
+- **Seguridad:** el `.gitignore` del repo (`centro-mando-zas/.gitignore`) sigue sin cubrir `cuentas.json` (sin verificación exhaustiva de los demás archivos hoy). Van **152 días** desde el hallazgo original (07-20) — 21 semanas y 5 días, no es hito semanal (el próximo es a las 22 semanas/154 días, el 2026-12-21).
+- Resultado: se generó el archivo `{cuenta}-2026-12-19-ciclo-45.md` para las 5 cuentas activas, documentando el bloqueo (red para las 5; red + falta de api_key para juanitas, magnolias, zoetienda y tessel). No se inventaron datos de performance para ninguna cuenta. No se tocó ningún archivo de ciclos anteriores. No se imprimió ni escribió ninguna `api_key` en ningún archivo de reporte ni en este resumen.
+- **Pendiente para Mica / infraestructura (repetido, sin resolver desde hace más de 6 meses):**
+  1. Habilitar `pem-lb.myperfit.com` (y el resto de `*.myperfit.com`) en la política de red del entorno cloud usado por esta rutina (o mover la ejecución a un entorno con acceso) — **163 días bloqueado**.
+  2. Completar `retroalimentacion-perfit/cuentas.json` con las `api_key` de juanitas, magnolias, zoetienda y tessel — **193 días pendiente**.
+  3. Rotar la `api_key` de simonashop (expuesta en varios archivos del repo) y agregar `cuentas.json` (y su `.example`) a `.gitignore` — **152 días / 21 semanas y 5 días**.
+- **Notificación:** no se envía push hoy — mismos tres pendientes de siempre, sin cambio de estado respecto del 12-17/12-18 y sin hito redondo nuevo hoy (163/193/152 no son redondos). Próximo hito: 22 semanas de seguridad (154 días) el 2026-12-21.
